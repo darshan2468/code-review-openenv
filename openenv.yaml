@@ -1,0 +1,64 @@
+name: code-review-openenv
+version: "1.0.0"
+description: "A real-world code review environment where an agent identifies bugs in Python code snippets."
+
+observation:
+  type: "object"
+  properties:
+    task_id:
+      type: "string"
+      description: "Unique identifier for the task"
+    description:
+      type: "string"
+      description: "Human-readable task description"
+    code:
+      type: "string"
+      description: "Python code snippet containing a bug"
+    options:
+      type: "object"
+      description: "Multiple-choice options a, b, c"
+    step_count:
+      type: "integer"
+      description: "Number of steps taken so far"
+
+action:
+  type: "object"
+  properties:
+    choice:
+      type: "string"
+      enum: ["a", "b", "c"]
+      description: "The agent's selected answer"
+
+reward:
+  type: "number"
+  minimum: -1.0
+  maximum: 1.0
+  description: >
+    1.0 for correct answer, 0.0 for wrong answer,
+    -0.1 for invalid choice, -0.05 per step beyond step 5.
+
+max_episode_steps: 1
+
+tasks:
+  - id: "task_easy_1"
+    difficulty: "easy"
+    description: "Identify the off-by-one error in a list iteration loop"
+    expected_score: 0.33
+
+  - id: "task_medium_1"
+    difficulty: "medium"
+    description: "Find the memory leak caused by an unbounded listener list in async code"
+    expected_score: 0.33
+
+  - id: "task_hard_1"
+    difficulty: "hard"
+    description: "Detect the race condition in a multi-threaded counter increment"
+    expected_score: 0.33
+
+grader: "deterministic"
+baseline_score: 0.3333
+tags:
+  - openenv
+  - code-review
+  - real-world
+  - debugging
